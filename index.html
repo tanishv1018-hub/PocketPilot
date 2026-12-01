@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Track allowance cycles, expenses and your available balance with PocketPilot, even offline.">
+  <meta name="application-name" content="PocketPilot">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PocketPilot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="pocketpilot-supabase-url" content="">
+  <meta name="pocketpilot-supabase-key" content="">
+  <title>PocketPilot — Your money, your cycle</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#appContent">Skip to dashboard</a>
+  <div class="app">
+    <aside class="workspace-sidebar" id="desktopSidebar" aria-label="PocketPilot workspace">
+      <div class="sidebar-brand"><a class="brand workspace-link" href="#dashboardHome" data-nav-target="dashboardHome" aria-label="PocketPilot">
+        <span class="brand-mark"><span class="ui-icon wallet-mark" aria-hidden="true"></span></span><span class="brand-name">PocketPilot</span>
+      </a><button class="icon-btn sidebar-toggle" id="collapseSidebar" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebarNav"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#panel"></use></svg></button></div>
+      <nav id="sidebarNav" class="sidebar-nav" aria-label="Desktop navigation">
+        <a class="workspace-link sidebar-link" data-nav-target="dashboardHome" href="#dashboardHome" aria-label="Overview" aria-current="location"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#grid"></use></svg><span>Overview</span></a>
+        <a class="workspace-link sidebar-link" data-nav-target="expenseSection" href="#expenseSection" aria-label="Transactions"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#activity"></use></svg><span>Transactions</span></a>
+        <a class="workspace-link sidebar-link" data-nav-target="analyticsSection" href="#analyticsSection" aria-label="Analytics"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#chart"></use></svg><span>Analytics</span></a>
+        <a class="workspace-link sidebar-link" data-nav-target="historySection" href="#historySection" aria-label="History"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#history"></use></svg><span>History</span></a>
+        <a class="workspace-link sidebar-link" data-nav-target="topbar" href="#topbar" aria-label="Workspace tools"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#settings"></use></svg><span>Workspace tools</span></a>
+      </nav>
+      <div class="sidebar-footer"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#lock"></use></svg><span id="storageMode">Guest workspace</span></div>
+    </aside>
+    <div class="workspace-main">
+    <header class="topbar" id="topbar" tabindex="-1">
+      <a class="brand mobile-brand workspace-link" href="#dashboardHome" data-nav-target="dashboardHome" aria-label="PocketPilot"><span class="brand-mark"><span class="ui-icon wallet-mark" aria-hidden="true"></span></span><span class="brand-name">PocketPilot</span></a>
+      <span class="workspace-title">Personal workspace</span>
+      <div class="top-actions">
+        <button class="utility-btn" id="accountOpen" type="button" aria-haspopup="dialog"><span id="accountAvatar" aria-hidden="true" hidden></span><span id="accountLabel">Sign in</span></button>
+        <div class="cycle-pill" id="cyclePill">Allowance cycle</div>
+        <button class="utility-btn" id="modeToggle" type="button">Test Mode</button>
+        <input class="sim-date hidden" id="simulatedDate" type="date" aria-label="Simulated test date" title="Set simulated date for Test Mode">
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">☼</button>
+        <details class="tool-menu" id="workspaceTools">
+          <summary><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#settings"></use></svg><span>Tools</span></summary>
+          <div class="tool-body">
+        <div class="tool-label">Workspace</div>
+        <button class="utility-btn" id="labelsOpen" type="button" aria-haspopup="dialog">Individual / Family Mode &amp; payment methods</button>
+        <button class="utility-btn" id="recordsOpen" type="button" aria-haspopup="dialog">Filter by member or payment</button>
+        <button class="utility-btn" id="booksOpen" type="button" aria-haspopup="dialog">Manage books</button>
+        <div class="tool-label">Help</div>
+        <button class="utility-btn" id="guideOpen" type="button" aria-haspopup="dialog">How to Use PocketPilot</button>
+        <button class="utility-btn" id="tutorialReplay" type="button" aria-haspopup="dialog">Replay tutorial</button>
+        <div class="tool-label">Export &amp; Backup</div>
+        <button class="utility-btn" id="excelOpen" type="button" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-down"></use></svg> Download Excel Report</button>
+        <button class="utility-btn" id="exportButton" type="button" title="Download a backup"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-down"></use></svg> <span>Backup</span></button>
+
+        <button class="utility-btn" id="exportExpensesButton" type="button" title="Export all expenses as CSV"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-down"></use></svg> Expenses CSV</button>
+        <button class="utility-btn" id="exportCyclesButton" type="button" title="Export allowance cycle history as CSV"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-down"></use></svg> Cycles CSV</button>
+
+        <button class="utility-btn" id="importButton" type="button" title="Restore from a backup"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up"></use></svg> <span>Restore</span></button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <div class="tool-label">Preferences</div>
+        <button class="utility-btn" id="appearanceOpen" type="button" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#settings"></use></svg> Appearance</button>
+        <button class="utility-btn" id="savingsOpen" type="button" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#lock"></use></svg> Automatic Savings</button>
+        <div class="tool-label">Legal</div>
+        <a class="utility-btn" href="privacy.html" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>
+        <a class="utility-btn" href="terms.html" target="_blank" rel="noopener" aria-label="Terms of Service (opens in a new tab)">Terms of Service</a>
+          </div>
+        </details>
+        <button class="utility-btn" id="installButton" type="button" hidden>Install PocketPilot</button>
+        <button class="utility-btn" id="updateButton" type="button" hidden>Apply update</button>
+      </div>
+    </header>
+    <main id="appContent" tabindex="-1"></main>
+    <div class="footer" id="storageStatus">Guest records are stored in this browser. Export a backup regularly. PocketPilot does not connect to banks or move money.</div>
+    <p class="footer pwa-status" id="pwaStatus" role="status"></p>
+    <p class="footer pwa-status" id="syncStatus" role="status">Guest workspace · local only</p>
+    </div>
+
+  </div>
+
+  <dialog id="tutorialDialog" class="workspace-dialog tutorial-dialog" aria-labelledby="tutorialTitle" aria-describedby="tutorialDescription">
+    <div class="tutorial-header">
+      <span class="brand-mark"><span class="ui-icon wallet-mark" aria-hidden="true"></span></span>
+      <span id="tutorialStep" class="tutorial-step"></span>
+    </div>
+    <progress id="tutorialProgress" class="tutorial-progress" aria-label="Tutorial progress"></progress>
+    <h2 id="tutorialTitle" tabindex="-1"></h2>
+    <p id="tutorialDescription"></p>
+    <p id="tutorialRoute" class="tutorial-route" hidden></p>
+    <div class="workspace-buttons tutorial-actions">
+      <button class="secondary-btn" id="tutorialSkip" type="button">Skip Tutorial</button>
+      <button class="secondary-btn" id="tutorialBack" type="button">Back</button>
+      <button class="primary-btn" id="tutorialNext" type="button">Next</button>
+    </div>
+  </dialog>
+
+  <dialog id="guideDialog" class="workspace-dialog guide-dialog" aria-labelledby="guideTitle">
+    <header class="guide-header">
+      <h2 id="guideTitle" tabindex="-1">How to Use PocketPilot</h2>
+      <button class="secondary-btn" id="guideClose" type="button">Close</button>
+    </header>
+    <div class="guide-sections">
+      <details id="guideGettingStarted">
+        <summary>Getting started and account setup</summary>
+        <ul>
+          <li>Start as a guest if you want to keep your records on this browser and device. Choose <strong>Sign in → Sign up</strong> to create an account, or <strong>Continue with Google</strong> from the sign-in screen. For email signup, open the confirmation link from the same browser profile and site address before signing in.</li>
+          <li>Enter the amount and date you received your allowance, then select <strong>Start allowance cycle</strong>. Set up your labels first if you want to attribute that receipt.</li>
+          <li>Use <strong>Test Mode</strong> in the top bar to practice with separate records and a simulated date. Select <strong>Exit Test Mode</strong> to return to your regular workspace.</li>
+          <li>On mobile, tap <strong>More</strong> for Tools. <strong>Tools → Replay tutorial</strong> opens the walkthrough again.</li>
+        </ul>
+      </details>
+      <details id="guideAllowance">
+        <summary>Allowances, balances, and cycle rollover</summary>
+        <p>The receipt date is Day 0. Your spendable balance is the regular allowance less any reserved savings, plus carryover and Extra Funds, minus expenses.</p>
+        <p>When the next allowance arrives, choose <strong>Start new cycle</strong> on the dashboard, review the preview, and confirm. Use a date on or before today that is after the cycle start and all its expense and Extra Funds dates. A surplus increases the next balance and a deficit reduces it. Closed cycles appear under <strong>History</strong>.</p>
+      </details>
+      <details id="guideTransactions">
+        <summary>Expenses, categories, and Extra Funds</summary>
+        <ul>
+          <li>Use <strong>Log expense</strong> and choose a category, enter an amount, and optionally add a note and available labels. The app uses today's date, or the simulated date in Test Mode. Choose <strong>Add expense</strong> to save.</li>
+          <li>For an existing expense, use <strong>Tools → Filter by member or payment → Edit</strong> in the current book. You can update its category, note and available labels while keeping its amount and date. The current cycle's recent expense rows also offer a delete action that asks for confirmation.</li>
+          <li>Use <strong>Add funds</strong> to record extra income. Extra Funds increase the spendable balance by the full amount. Deleting a current Extra Funds entry removes that amount from the balance.</li>
+        </ul>
+      </details>
+      <details id="guideSavings">
+        <summary>Automatic savings and savings goals</summary>
+        <p>Open <strong>Tools → Automatic Savings</strong> to enable a bookkeeping set-aside from future regular allowances and choose a percentage from 0 to 100. New workspaces start with it off. Older saved workspaces without a preference keep the original 10% setting. The setting affects new receipts only.</p>
+        <p>Use <strong>Cycle savings goal</strong> to set a target for the current cycle. The dashboard compares your unspent balance with the goal. Setting a goal does not deduct money or transfer it.</p>
+      </details>
+      <details id="guideLabels">
+        <summary>Individual and Family modes, members, and payment methods</summary>
+        <p>Open <strong>Tools → Individual / Family Mode &amp; payment methods</strong>. Individual Mode keeps member fields off the transaction forms. In Family Mode, use <strong>Add family member</strong> to add optional labels within your workspace.</p>
+        <p>Use <strong>Add payment method</strong> in either mode to add labels such as Cash, UPI, or Bank Transfer. Use plain labels and leave out card and account details. Allowances, expenses and Extra Funds can use the available labels or stay <strong>Not Specified</strong>.</p>
+        <p>Use <strong>Rename</strong> or <strong>Archive</strong> beside a label. Past transactions keep the names recorded at the time. Archived labels stop appearing for new entries.</p>
+      </details>
+      <details id="guideReports">
+        <summary>Transaction filters, weekly reports, and analytics</summary>
+        <p>Use <strong>Tools → Filter by member or payment</strong>. Choose a category, member, or payment method to narrow the view. Select <strong>Not Specified</strong> to find unassigned entries. You can filter historical members in Individual Mode too. Open <strong>Spending breakdown</strong> for category and weekly totals, or <strong>Export Excel report</strong> to download the filtered view.</p>
+        <p>Use <strong>Analytics</strong> to see daily average, highest spending day, category totals, cycle comparisons, and Monday–Sunday spending reports. A week that begins or ends mid-cycle shows only the days in that cycle.</p>
+      </details>
+      <details id="guideBooks">
+        <summary>New books, archives, and clearing records</summary>
+        <ul>
+          <li>Choose <strong>Tools → Manage books → Start New Book</strong> and confirm. The old book is archived and the new one starts empty, with no balance carried forward. Use <strong>View selected book</strong> to review an archive and export it.</li>
+          <li><strong>Clear All Financial Data</strong> permanently removes the financial records of the selected book after confirmation. Clearing the current book starts an empty one. Select <strong>Back up workspace</strong> first if you need a copy. Review the selected book carefully.</li>
+          <li>Your account, settings, labels, and other books are kept. In a signed-in workspace, reconnect and check sync status for the cloud clear. Downloaded backups and reports stay wherever you saved them.</li>
+        </ul>
+      </details>
+      <details id="guideExport">
+        <summary>Excel, CSV, and JSON backup and restore</summary>
+        <p><strong>Tools → Download Excel Report</strong> exports the active book for all recorded data, the current cycle, or a custom date range. Use the filter dialog or archive view for a focused export. <strong>Expenses CSV</strong> and <strong>Cycles CSV</strong> also export the active book.</p>
+        <p>Use <strong>Tools → Backup</strong> to save a JSON workspace backup, or <strong>Back up entire book</strong> in a book's records view. Choose <strong>Tools → Restore</strong> and select a JSON backup from the matching mode. Read the confirmation before replacing the active records. Existing archives and local book deletion markers are kept. Excel and CSV are for reporting. Restore uses JSON.</p>
+      </details>
+      <details id="guideSync">
+        <summary>Sign-in, password recovery, and cloud synchronization</summary>
+        <p>Signed-in Real Mode workspaces synchronize when connected. <strong>Account → Sync now</strong> retries sync. Use <strong>Import guest records</strong> only when you want to copy guest data to an empty account workspace. The original guest copy stays in your browser. Use <strong>Account → Sign out</strong> to return to the guest workspace.</p>
+        <p>If a sync conflict occurs, export a backup before choosing <strong>Use cloud copy</strong>. That choice replaces other unsynchronized edits, while pending permanent book clears remain queued. For a forgotten password, choose <strong>Sign in → Forgot password?</strong> and open the email link in the browser profile that requested it.</p>
+      </details>
+      <details id="guidePwa">
+        <summary>Installing, updating, and appearance</summary>
+        <p>Open PocketPilot online once and wait for <strong>Available offline on this device</strong>. Select <strong>Install PocketPilot</strong> when offered, or use your browser's install option. In Safari on iOS, use <strong>Share → Add to Home Screen</strong> when available. Offline changes stay on the current device until you reconnect.</p>
+        <p>Save any unfinished entries before choosing <strong>Apply update</strong>. Open <strong>Tools → Appearance</strong> for theme, accent colour, text size, and layout. The top-bar theme button switches between dark and light.</p>
+      </details>
+      <details id="guideFaq">
+        <summary>Frequently asked questions and troubleshooting</summary>
+        <dl>
+          <dt>Where are my records?</dt>
+          <dd>Check whether you are in guest, Test Mode, or the intended account. Check the selected book too. Guest and test data stay in the browser profile and site address where you entered them.</dd>
+          <dt>Why won't a new cycle start?</dt>
+          <dd>Check that the receipt date follows the current cycle start and all transactions in that cycle. It must also be on or before today, or the simulated date in Test Mode.</dd>
+          <dt>Why is sign-in taking a while?</dt>
+          <dd>Open the sign-in dialog to see its status. Check your connection and use <strong>Reload PocketPilot</strong> if offered. Clearing browser data can remove guest records and unsynchronized changes.</dd>
+          <dt>Why isn't my edit on another device?</dt>
+          <dd>Check the sync status and make sure both devices use the same account, the current app version, and Real Mode. Keep a JSON backup before resolving a conflict.</dd>
+        </dl>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="excelDialog" aria-labelledby="excelTitle">
+    <form class="form-grid" id="excelForm">
+      <div class="full"><h2 id="excelTitle">Download Excel Report</h2><p class="panel-desc">Choose a reporting period for the current workspace. Use JSON Backup to restore records.</p></div>
+      <div class="field full"><label for="excelScope">Reporting period</label><select id="excelScope"><option value="all">All recorded data</option><option value="current">Current allowance cycle</option><option value="range">Custom date range</option></select></div>
+      <div class="form-grid full" id="excelRange" hidden>
+        <div class="field"><label for="excelStart">Start date</label><input id="excelStart" type="date"></div>
+        <div class="field"><label for="excelEnd">End date</label><input id="excelEnd" type="date"></div>
+      </div>
+      <p class="form-feedback full" id="excelFeedback" role="status"></p>
+      <div class="form-actions"><button id="excelClose" class="secondary-btn" type="button">Close</button><button id="excelSubmit" class="primary-btn" type="submit">Download .xlsx</button></div>
+    </form>
+  </dialog>
+  <dialog id="accountDialog" aria-labelledby="authTitle">
+    <div class="auth-bento">
+      <aside class="auth-brand"><span class="ui-icon wallet-mark" aria-hidden="true"></span><h2>PocketPilot</h2><p>Sign in to synchronize your Real Mode records across devices.</p></aside>
+      <div class="auth-content">
+        <h2 id="authTitle">Sign in</h2>
+        <nav class="auth-tabs" id="authTabs" aria-label="Account options">
+          <button class="utility-btn" type="button" data-screen="login">Sign in</button>
+          <button class="utility-btn" type="button" data-screen="signup">Sign up</button>
+          <button class="utility-btn" type="button" data-screen="forgot">Forgot password?</button>
+        </nav>
+        <form id="authForm">
+          <div class="field" id="authNameField" hidden><label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="80"></div>
+          <div class="field" id="authEmailField"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
+          <div class="field" id="authPasswordField"><label for="authPassword">Password</label><div class="password-row"><input id="authPassword" type="password" autocomplete="current-password" required><button class="secondary-btn" id="passwordVisibility" type="button" aria-controls="authPassword">Show</button></div></div>
+          <div class="field" id="authConfirmField" hidden><label for="authConfirm">Confirm password</label><input id="authConfirm" type="password" autocomplete="new-password"></div>
+          <button class="primary-btn" id="authSubmit" type="submit">Sign in</button>
+          <button class="secondary-btn" id="googleSignIn" type="button">Continue with Google</button>
+        </form>
+        <div id="accountActions" hidden>
+          <p id="accountEmail"></p>
+          <form id="profileForm">
+            <div class="field"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" autocomplete="name" maxlength="80" required></div>
+            <button class="secondary-btn" id="saveDisplayName" type="submit">Save name</button>
+          </form>
+          <div id="accountCommands">
+          <button class="primary-btn" id="retrySync" type="button">Sync now</button>
+          <button class="secondary-btn" id="importGuest" type="button">Import guest records</button>
+          <button class="secondary-btn" id="useCloudCopy" type="button" hidden>Use cloud copy</button>
+          <button class="secondary-btn" id="logout" type="button">Sign out</button>
+          </div>
+        </div>
+        <p id="authFeedback" role="status"></p>
+        <button class="secondary-btn" id="retryAuth" type="button" hidden>Reload PocketPilot</button>
+        <button class="secondary-btn" id="accountClose" type="button">Close</button>
+        <nav class="policy-links" aria-label="Legal information">
+          <a href="privacy.html" target="_blank" rel="noopener" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy</a>
+          <a href="terms.html" target="_blank" rel="noopener" aria-label="Terms of Service (opens in a new tab)">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="appearanceDialog" aria-labelledby="appearanceTitle">
+    <form id="appearanceForm">
+      <h2 id="appearanceTitle">Appearance</h2>
+      <p class="panel-desc">Preferences apply to the selected mode.</p>
+      <div class="form-grid appearance-fields">
+        <div class="field"><label for="appearanceTheme">Theme</label><select id="appearanceTheme" autofocus><option value="dark">Dark</option><option value="light">Light</option></select></div>
+        <div class="field"><label for="appearanceAccent">Accent colour</label><select id="appearanceAccent"><option value="violet">Neutral</option><option value="blue">Slate blue</option><option value="teal">Muted teal</option><option value="rose">Muted rose</option></select></div>
+        <div class="field"><label for="appearanceFont">Text size</label><select id="appearanceFont"><option value="standard">Standard</option><option value="large">Large</option><option value="extra-large">Extra large</option></select></div>
+        <div class="field"><label for="appearanceDensity">Layout</label><select id="appearanceDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+      </div>
+      <p id="appearanceFeedback" class="form-feedback" role="alert"></p>
+      <div class="appearance-actions">
+        <button class="secondary-btn" id="appearanceReset" type="button">Reset to defaults</button>
+        <button class="secondary-btn" id="appearanceCancel" type="button">Cancel</button>
+        <button class="primary-btn" type="submit">Save appearance</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="savingsDialog" aria-labelledby="savingsTitle">
+    <form id="savingsForm" class="form-grid" novalidate>
+      <div class="full">
+        <h2 id="savingsTitle">Automatic Savings</h2>
+        <p class="panel-desc" id="savingsScope"></p>
+      </div>
+      <div class="savings-toggle full">
+        <input id="savingsEnabled" type="checkbox" role="switch" aria-describedby="savingsExplanation">
+        <label for="savingsEnabled">Set aside part of new allowances</label>
+      </div>
+      <div class="field full" id="savingsRateField" hidden>
+        <label for="savingsRate">Percentage of each new allowance</label>
+        <input id="savingsRate" type="number" inputmode="decimal" min="0" max="100" step="0.01" aria-describedby="savingsFeedback">
+      </div>
+      <p class="panel-desc full" id="savingsExplanation">Applies only to future allowance receipts. Extra Funds, carryover, and existing savings stay unchanged. This is bookkeeping only. PocketPilot does not move money.</p>
+      <p class="form-feedback full" id="savingsFeedback" role="alert"></p>
+      <div class="appearance-actions full">
+        <button class="secondary-btn" id="savingsClose" type="button">Cancel</button>
+        <button class="primary-btn" type="submit">Save preference</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="booksDialog" class="workspace-dialog" aria-labelledby="booksTitle">
+    <h2 id="booksTitle">Manage books</h2>
+    <p class="panel-desc">Start a zero-balance book or view an archived one. Your account, appearance, mode and label settings stay with this workspace.</p>
+    <div class="field"><label for="bookSelection">Select a book</label><select id="bookSelection"></select></div>
+    <div class="workspace-buttons">
+      <button class="secondary-btn" id="viewBook" type="button">View selected book</button>
+      <button class="secondary-btn" id="bookBackup" type="button">Back up workspace</button>
+    </div>
+    <p class="panel-desc">Clearing removes financial records from the selected book. For signed-in workspaces, reconnect and check sync status to confirm cloud removal. Exported files remain wherever you saved them.</p>
+    <p class="form-feedback" id="booksFeedback" role="alert"></p>
+    <div class="workspace-buttons">
+      <button class="primary-btn" id="startBook" type="button">Start New Book</button>
+      <button class="danger-btn secondary-btn" id="clearBook" type="button">Clear All Financial Data</button>
+      <button class="secondary-btn" id="booksClose" type="button">Close</button>
+    </div>
+  </dialog>
+  <dialog id="labelsDialog" class="workspace-dialog" aria-labelledby="labelsTitle">
+    <h2 id="labelsTitle">Individual / Family Mode &amp; payment methods</h2>
+    <div class="field">
+      <label for="workspaceMode">Workspace mode</label>
+      <select id="workspaceMode"><option value="individual">Individual Mode</option><option value="family">Family Mode</option></select>
+    </div>
+    <section id="membersSection" class="workspace-label-section">
+      <h3>Family members</h3>
+      <p class="panel-desc">Members are optional attribution labels within this workspace.</p>
+      <ul class="workspace-list" id="memberLabels"></ul>
+      <button class="secondary-btn" type="button" data-label-action="add" data-field="member">Add family member</button>
+    </section>
+    <section class="workspace-label-section">
+      <h3>Payment methods</h3>
+      <p class="panel-desc">Add a label such as Cash, UPI or Bank Transfer. Use labels only and leave out card or account details.</p>
+      <ul class="workspace-list" id="paymentMethodLabels"></ul>
+      <button class="secondary-btn" type="button" data-label-action="add" data-field="paymentMethod">Add payment method</button>
+    </section>
+    <p class="form-feedback" id="labelsFeedback" role="alert"></p>
+    <button class="secondary-btn" id="labelsClose" type="button">Close</button>
+  </dialog>
+  <dialog id="recordsDialog" class="workspace-dialog records-dialog" aria-labelledby="recordsTitle">
+    <h2 id="recordsTitle">Book records</h2>
+    <div class="form-grid" id="recordFilters">
+      <div class="field" id="recordMemberFilter"><label for="filter-member">Family member</label><select id="filter-member"></select></div>
+      <div class="field"><label for="filter-paymentMethod">Payment method</label><select id="filter-paymentMethod"></select></div>
+      <div class="field"><label for="filter-category">Expense category</label><select id="filter-category"></select></div>
+    </div>
+    <p class="panel-desc" id="recordsSummary" role="status"></p>
+    <div class="workspace-buttons">
+      <button class="primary-btn" id="recordExcel" type="button">Export Excel report</button>
+      <button class="secondary-btn" id="recordBackup" type="button">Back up entire book</button>
+      <button class="secondary-btn" id="recordsClose" type="button">Close</button>
+    </div>
+    <p class="form-feedback" id="recordsFeedback" role="alert"></p>
+    <details>
+      <summary>Spending breakdown</summary>
+      <h3>By expense category</h3>
+      <ul class="workspace-list" id="recordCategories"></ul>
+      <h3>By reporting week</h3>
+      <ul class="workspace-list" id="recordWeeks"></ul>
+    </details>
+    <ul class="workspace-list record-list" id="recordRows"></ul>
+  </dialog>
+  <dialog id="editExpenseDialog" class="workspace-dialog" aria-labelledby="editExpenseTitle">
+    <form id="editExpenseForm" class="form-grid">
+      <h2 class="full" id="editExpenseTitle">Edit expense details</h2>
+      <div class="field"><label for="editCategory">Category</label><select id="editCategory"></select></div>
+      <div class="field"><label for="editNote">Note</label><input id="editNote" maxlength="70"></div>
+      <div class="form-grid full" id="editAttribution"></div>
+      <p class="form-feedback full" id="editExpenseFeedback" role="alert"></p>
+      <div class="workspace-buttons full">
+        <button class="primary-btn" type="submit">Save expense</button>
+        <button class="secondary-btn" id="editExpenseClose" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PocketPilot Mobile Navigation -->
+  <nav class="mobile-nav" id="mobileNav"
+       aria-label="Main navigation">
+
+    <a href="#dashboardHome" class="workspace-link mobile-nav-link active" aria-current="location"
+       data-nav-target="dashboardHome">
+      <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#grid"></use></svg>
+      <span>Home</span>
+    </a>
+
+    <a href="#expenseSection" class="workspace-link mobile-nav-link"
+       data-nav-target="expenseSection">
+      <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#activity"></use></svg>
+      <span>Activity</span>
+    </a>
+
+    <a href="#analyticsSection" class="workspace-link mobile-nav-link"
+       data-nav-target="analyticsSection">
+      <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#chart"></use></svg>
+      <span>Analytics</span>
+    </a>
+
+    <a href="#historySection" class="workspace-link mobile-nav-link"
+       data-nav-target="historySection">
+      <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#history"></use></svg>
+      <span>History</span>
+    </a>
+
+    <a href="#topbar" class="workspace-link mobile-nav-link"
+       data-nav-target="topbar">
+      <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="icons/ui.svg#settings"></use></svg>
+      <span>More</span>
+    </a>
+
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="pwa.js"></script>
+  <script defer src="vendor/supabase.js"></script>
+  <script type="module" src="cloud-ui.js"></script>
+  <script type="module" src="excel-ui.js"></script>
+  <script type="module" src="help-ui.js"></script>
+</body>
+</html>

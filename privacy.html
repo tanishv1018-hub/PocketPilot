@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="legal-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="How PocketPilot handles account information, financial records, and browser storage.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Privacy Policy | PocketPilot</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to policy</a>
+  <div class="legal-shell">
+    <header class="legal-header">
+      <a class="brand" href="./"><span class="brand-mark"><span class="ui-icon wallet-mark" aria-hidden="true"></span></span><span class="brand-name">PocketPilot</span></a>
+      <nav class="policy-links" aria-label="Legal documents">
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </header>
+    <main id="main" class="legal-document" tabindex="-1">
+      <header class="legal-intro">
+        <h1>Privacy Policy</h1>
+        <p>How PocketPilot handles your account details and financial records.</p>
+        <p class="legal-date">Last updated <time datetime="2026-11-27">27 November 2026</time></p>
+      </header>
+      <div class="legal-sections">
+        <section aria-labelledby="information">
+          <h2 id="information">Information PocketPilot uses</h2>
+          <p>PocketPilot uses the financial information you enter or restore to calculate balances, generate reports, and show your history. Records can include active and archived books, allowances, expenses, Extra Funds, savings goals, categories, optional family and payment labels, and notes. Use plain labels for attribution and leave card, account, and other credentials out of your records.</p>
+          <p>If you create an account by email, PocketPilot sends your name, email address, and password to Supabase Auth to create and authenticate your account. Supabase stores account details such as your email, user ID, and display name. Sign-in session data is stored in your browser so you can stay signed in. Authentication emails, such as verification and recovery links, are delivered through the email service configured for Supabase Auth.</p>
+        </section>
+        <section aria-labelledby="browser">
+          <h2 id="browser">Browser storage and guest use</h2>
+          <p>Guest financial records and Test Mode records are stored separately in your browser using local storage. This also stores workspace preferences. Guest and Test Mode records do not synchronize to the cloud. Signing in keeps guest records separate. If you choose to import guest records into your account, PocketPilot copies them to the signed-in workspace for synchronization and leaves the original guest records on the device.</p>
+          <p>The app caches public files on your device to support offline use. It uses separate local storage for a signed-in account’s working copy and pending changes. JSON backups, spreadsheets, and CSV files are generated on your device. Downloads stay wherever you save them and can contain sensitive personal information.</p>
+        </section>
+        <section aria-labelledby="cloud">
+          <h2 id="cloud">Cloud storage and synchronization</h2>
+          <p>When you use a signed-in workspace on a configured instance, PocketPilot sends its financial records and workspace preferences to that instance’s Supabase project so they can synchronize across devices. Supabase links that ledger to your account and stores synchronization information, including a revision and update time. Database access rules restrict the ledger to its account. When the app is hosted, the hosting provider may receive ordinary web request information, such as IP addresses and HTTP request details.</p>
+        </section>
+        <section aria-labelledby="google">
+          <h2 id="google">Google sign-in</h2>
+          <p>If you choose Google sign-in, Google handles your Google credentials and shares basic account and profile information with Supabase Auth, including your email and name when provided. PocketPilot uses your account identity and display name for sign-in and personalization. Google sign-in does not send your PocketPilot ledger to Google or give PocketPilot access to your Gmail or Drive.</p>
+        </section>
+        <section aria-labelledby="retention">
+          <h2 id="retention">Retention and your choices</h2>
+          <p>Local records can remain in your browser after you sign out or close the app. Clearing the site’s browser data can remove local records and unsynchronized changes. Export a JSON backup first if you want a recoverable copy. Clearing browser data or signing out does not delete your account or its cloud ledger.</p>
+          <p>Manage books lets you clear the selected book's financial records while retaining the account and workspace settings. For signed-in workspaces, the clear applies to the cloud ledger when synchronization completes. The workspace keeps a record of the book ID to reject stale copies. Exported files remain wherever you saved them. PocketPilot does not provide automatic record expiry or self-service account deletion.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="legal-footer"><a href="./">Back to PocketPilot</a></footer>
+  </div>
+</body>
+</html>
